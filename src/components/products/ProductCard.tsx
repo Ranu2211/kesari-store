@@ -31,7 +31,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   }
 
   return (
-    <article className="group flex flex-col">
+    <article className="group flex w-full flex-col">
       <div className="relative aspect-4/5 overflow-hidden rounded-2xl bg-tile">
         <img
           src={product.image}
@@ -52,7 +52,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </p>
         <h3 className="mt-1 line-clamp-2 font-sans text-sm leading-snug">{product.name}</h3>
 
-        <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+        <p className="mt-2 mb-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
           <span className="font-semibold">{formatPrice(product.price)}</span>
           <s className="text-xs text-muted-foreground">
             <span className="sr-only">Original price </span>
@@ -63,7 +63,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <Button
           variant="outline"
-          className="mt-3 w-full border-foreground/15 group-hover:border-foreground"
+          className="mt-auto w-full border-foreground/15 group-hover:border-foreground"
           onClick={() => setIsSizePickerOpen(true)}
           aria-label={`Add ${product.name} to bag`}
         >

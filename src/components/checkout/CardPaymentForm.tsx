@@ -48,10 +48,18 @@ export default function CardPaymentForm({ card, onChange }: CardPaymentFormProps
   return (
     <div className="space-y-4">
       <div>
-        <Label htmlFor="card-number" className="mb-1.5">
-          Card number
-        </Label>
-        <div className="relative">
+        <div className="mb-1.5 flex h-6 items-center justify-between gap-2">
+          <Label htmlFor="card-number">Card number</Label>
+          {cardType && (
+            <span
+              aria-live="polite"
+              className="rounded-md bg-foreground px-2 py-0.5 text-[11px] font-bold tracking-wide text-background"
+            >
+              <span className="sr-only">Detected card type: </span>
+              {cardType}
+            </span>
+          )}
+        </div>
           <Input
             id="card-number"
             value={card.number}
@@ -61,15 +69,9 @@ export default function CardPaymentForm({ card, onChange }: CardPaymentFormProps
             placeholder="1234 5678 9012 3456"
             maxLength={19}
             autoComplete="off"
-            className="pr-28 font-mono tracking-wider"
+            className="font-mono tracking-wide"
             {...errorProps('number')}
           />
-          {cardType && (
-            <span className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md bg-foreground px-2 py-1 text-[11px] font-bold tracking-wide text-background">
-              {cardType}
-            </span>
-          )}
-        </div>
         {renderError('number')}
       </div>
 
